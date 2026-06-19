@@ -114,6 +114,16 @@ To bump the SumatraPDF version, edit `SUMATRA_VERSION` in `bootstrap.py`.
 - `printer_name` is a **substring** match (matches the original). The machine
   may list several Brother entries; the first containing the configured string
   wins.
+- **Media mismatch**: SumatraPDF prints with the printer's *default* DEVMODE
+  paper and ignores the PDF page size, so on the Brother it may select the wrong
+  form (e.g. `0.9" x 0.9"`) and pop a blocking "roll does not match" dialog.
+  `printing.resolve_paperkind` looks up the driver paper-kind id for
+  `label_media` (via `win32print.DeviceCapabilities` DC_PAPERNAMES/DC_PAPERS) and
+  passes `paperkind=<id>` in `-print-settings`. If you change the label stock,
+  update `label_media` in `label.json` to match the loaded roll's media name.
+- The label is a **round** die-cut: keep all content inside the inscribed circle
+  (page corners are trimmed). `render._draw_fitted` auto-shrinks/truncates long
+  text to fit; the QR is placed lower-left fully within the circle.
 - The label logo asset is intentionally downscaled (~1000 px) — it is drawn at
   ~24 pt, so a huge source only bloats the PDF. Keep it small.
 - The internal serial number is recorded but **not drawn** on the label.

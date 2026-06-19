@@ -63,7 +63,13 @@ def run_normal(config) -> int:
     log.info("Recorded serial %d (synced to master=%s)", serial, synced)
 
     try:
-        print_pdf(LAST_LABEL_PDF, config.printer_name, copies=config.copies)
+        print_pdf(
+            LAST_LABEL_PDF,
+            config.printer_name,
+            media=config.label_media,
+            scale=config.print_scale,
+            copies=config.copies,
+        )
     except PrinterError as exc:
         log.error("Printing failed: %s", exc)
         log.error("The label PDF is at %s - print it manually if needed.", LAST_LABEL_PDF)
@@ -79,7 +85,13 @@ def run_test_print(config) -> int:
     log.info("TEST PRINT mode: nothing will be recorded and no serial is consumed")
     render_label(config, TEST_LABEL_PDF)
     try:
-        print_pdf(TEST_LABEL_PDF, config.printer_name, copies=1)
+        print_pdf(
+            TEST_LABEL_PDF,
+            config.printer_name,
+            media=config.label_media,
+            scale=config.print_scale,
+            copies=1,
+        )
     except PrinterError as exc:
         log.error("Test print failed: %s", exc)
         return 2

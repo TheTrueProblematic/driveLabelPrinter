@@ -82,6 +82,22 @@ class ConfigTests(unittest.TestCase):
         cfg = load_config(self._write(data))
         self.assertTrue(str(cfg.master_path).endswith("SERIAL_NUMBERS.txt"))
 
+    def test_media_and_scale_defaults(self) -> None:
+        data = dict(VALID)
+        data.pop("label_media", None)
+        data.pop("print_scale", None)
+        cfg = load_config(self._write(data))
+        self.assertEqual(cfg.label_media, '0.94" Dia')
+        self.assertEqual(cfg.print_scale, "noscale")
+
+    def test_media_and_scale_override(self) -> None:
+        data = dict(VALID)
+        data["label_media"] = "24mm Round Label"
+        data["print_scale"] = "fit"
+        cfg = load_config(self._write(data))
+        self.assertEqual(cfg.label_media, "24mm Round Label")
+        self.assertEqual(cfg.print_scale, "fit")
+
 
 if __name__ == "__main__":
     unittest.main()

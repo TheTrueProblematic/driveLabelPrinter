@@ -47,6 +47,8 @@ class Config:
     label: LabelFields
     master_records_path: str
     copies: int = 1
+    label_media: str = '0.94" Dia'
+    print_scale: str = "noscale"
     raw: dict[str, Any] = field(default_factory=dict)
 
     @property
@@ -106,6 +108,14 @@ def load_config(path: Path | None = None) -> Config:
     if not isinstance(master_records_path, str):
         raise ConfigError("label.json 'master_records_path' must be a string")
 
+    label_media = data.get("label_media", '0.94" Dia')
+    if not isinstance(label_media, (str, int)):
+        raise ConfigError("label.json 'label_media' must be a string or integer")
+
+    print_scale = data.get("print_scale", "noscale")
+    if not isinstance(print_scale, str):
+        raise ConfigError("label.json 'print_scale' must be a string")
+
     config = Config(
         printer_name=printer_name,
         cage_code=cage_code,
@@ -113,13 +123,17 @@ def load_config(path: Path | None = None) -> Config:
         label=label,
         master_records_path=master_records_path,
         copies=copies,
+        label_media=str(label_media),
+        print_scale=print_scale,
         raw=data,
     )
 
     log.info(
-        "Config loaded: printer=%r cage=%r copies=%d customer=%r purpose=%r "
-        "hardware=%r prepared_by=%r box_serial=%r master=%r",
+        "Config loaded: printer=%r media=%r scale=%r cage=%r copies=%d customer=%r "
+        "purpose=%r hardware=%r prepared_by=%r box_serial=%r master=%r",
         config.printer_name,
+        config.label_media,
+        config.print_scale,
         config.cage_code,
         config.copies,
         label.customer,

@@ -1,9 +1,11 @@
 {
-  "_comment": "Edit these values, then run manualRun.bat to print one label. printer_name must match (a substring of) the installed USB printer. master_records_path is the shared serial list; the program also keeps a local copy and works even when that path is offline.",
+  "_comment": "Edit these values, then run manualRun.bat to print one label. printer_name must match (a substring of) the installed USB printer. label_media must match the loaded label roll (a substring of a Brother paper-kind name, e.g. '0.94\" Dia') so the printer does not report a media mismatch. master_records_path is the shared serial list; the program also keeps a local copy and works even when that path is offline.",
   "printer_name": "Brother QL-810W",
   "cage_code": "5ET05",
   "qr_url": "churchillnavigation.com/specifications",
   "copies": 1,
+  "label_media": "0.94\" Dia",
+  "print_scale": "noscale",
   "master_records_path": "Z:\\SerialNumbers\\SERIAL_NUMBERS.txt",
   "label": {
     "customer": "Australia",

@@ -31,6 +31,8 @@ mirror that keeps working even when the network drive is offline.
   "cage_code": "5ET05",
   "qr_url": "churchillnavigation.com/specifications",
   "copies": 1,
+  "label_media": "0.94\" Dia",
+  "print_scale": "noscale",
   "master_records_path": "Z:\\SerialNumbers\\SERIAL_NUMBERS.txt",
   "label": {
     "customer": "Australia",
@@ -48,6 +50,8 @@ mirror that keeps working even when the network drive is offline.
 | `cage_code` | CAGE code printed on the label. |
 | `qr_url` | URL encoded into the QR code. |
 | `copies` | How many copies to print per run (default 1). |
+| `label_media` | The loaded label roll, as a substring of a Brother paper-kind name (e.g. `0.94" Dia` for the DK-1218 24 mm round), or a numeric driver paper-kind id. This makes the printer use the right media and **avoids the "roll does not match" prompt**. |
+| `print_scale` | SumatraPDF scaling: `noscale` (default, exact size — correct for die-cut labels), `fit`, or `shrink`. |
 | `master_records_path` | The shared, authoritative serial list. The program also keeps a local copy and works when this path is offline. |
 | `label.customer` | Top line on the label. |
 | `label.purpose` | Second line (the old "Purpose"/description). |
@@ -126,6 +130,11 @@ driveLabelPrinter/
 - **"Printer ... is not installed"** — connect the Brother QL-810W via USB and
   run `setup.bat` to install the driver. Confirm the name in Windows
   *Settings > Printers & scanners* matches `printer_name` in `label.json`.
+- **"The roll of labels or tape ... does not match"** — `label_media` in
+  `label.json` does not match the roll that is loaded. Set it to a substring of
+  the correct Brother media name (e.g. `0.94" Dia` for the 24 mm round). The
+  available names are logged at DEBUG in `logs/current.log` when a media lookup
+  fails; you can also list them in Windows *Printing Preferences*.
 - **Label didn't print** — the rendered PDF is at `local/last_label.pdf`; open
   and print it manually. Check `logs/current.log` for the SumatraPDF exit code.
 - **Z drive offline** — expected and handled; the run still records locally and
