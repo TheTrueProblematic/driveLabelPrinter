@@ -1,0 +1,22 @@
+# Machine-local state (created by setup.bat / at runtime) - keep the folders,
+# ignore everything inside them.
+/local/*
+!/local/.gitkeep
+/logs/*
+!/logs/.gitkeep
+
+# Downloaded by setup.bat (not version-controlled; re-fetched on setup)
+/src/bin/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~

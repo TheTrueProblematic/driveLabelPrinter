@@ -1,0 +1,5 @@
+# Python dependencies for driveLabelPrinter.
+# Installed into local/venv by setup.bat. Re-run setup.bat after editing this.
+reportlab>=4.0,<5
+pillow>=10.0
+pywin32>=306
